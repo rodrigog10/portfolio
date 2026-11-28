@@ -1,13 +1,8 @@
-import Contact from "./components/contact";
 import Header from "./components/header";
 import Navbar from "./components/navbar";
 import Projects from "./components/projects";
 import { Inter } from "next/font/google";
-import  AboutMe  from "./components/aboutme";
-import Final from "./components/final";
-
-
-
+import Tecnologies from "./components/tecnologies";
 
 
 const inter = Inter({
@@ -22,10 +17,8 @@ export default function Home() {
     <div className={`${inter.variable}  font-inter antialiased`}>
       <Navbar />
       <Header />
-      <Contact/>
-      <AboutMe/>
+      <Tecnologies/>
       <Projects/>
-      <Final/>
     </div>
   );
 }

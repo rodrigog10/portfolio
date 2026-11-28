@@ -4,7 +4,7 @@ import { MdEmail } from "react-icons/md";
 import HoverGrow from "./hovergrow";
 export default function Final() {
   return (
-    <footer className="bg-black text-white mt-4">
+    <footer className=" text-white mt-4">
   <div className="flex justify-between items-center p-4">
     
     {/* ESQUERDA */}
@@ -48,7 +48,7 @@ export default function Final() {
       <HoverGrow>
         <a
           href="mailto:rodrigobisppo123@gmail.com"
-          className="flex items-center text-white hover:text-[#0000007e] transition"
+          className="flex items-center text-white hover:text-cyan-200 transition"
         >
           <MdEmail className="text-[24px] md:text-[26px]" />
         </a>

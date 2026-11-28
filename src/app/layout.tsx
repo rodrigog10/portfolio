@@ -6,12 +6,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en">
+        <html lang="en" className="dark">
         <body
-            className="relative antialiased
-        bg-gradient-to-bl
-        from-[#75ffff] via-[#cdff73] to-[#5effff]
-        bg-[length:200%_200%] animate-gradient"
+            className="relative min-h-screen bg-[#080b12] text-slate-100 antialiased"
         >
         {/* AURORA */}
         <div className="bg-aurora pointer-events-none"></div>

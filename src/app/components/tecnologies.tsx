@@ -1,48 +1,114 @@
-import PageLeftToRight from "./pagelefttoright";
+"use client";
+
+import { useState } from "react";
+
 import PageOpacity from "./pageopacity";
 import TecnologiaCard from "./tecnologiecard";
 import { DiJava } from "react-icons/di";
 import {
-  SiReact,
+  SiDocker,
+  SiFlyway,
+  SiGit,
+  SiGithub,
   SiJavascript,
+  SiJunit5,
+  SiMysql,
+  SiNextdotjs,
+  SiOpenapiinitiative,
+  SiPostman,
+  SiPostgresql,
+  SiReact,
+  SiSpring,
   SiTailwindcss,
-  SiCss,
   SiTypescript,
 } from "react-icons/si";
 
-const tecnologias = [
-  { nome: "React", Icon: SiReact },
-  { nome: "JavaScript", Icon: SiJavascript },
-  { nome: "Tailwind", Icon: SiTailwindcss },
-  { nome: "Java", Icon: DiJava },
-  { nome: "CSS", Icon: SiCss },
-  { nome: "Typescript", Icon: SiTypescript },
-];
-  
+const categories = {
+  "Back-end": [
+    { nome: "Java", Icon: DiJava, color: "#f89820" },
+    { nome: "Spring Boot", Icon: SiSpring, color: "#6db33f" },
+    { nome: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
+    { nome: "MySQL", Icon: SiMysql, color: "#4479a1" },
+    { nome: "OpenAPI", Icon: SiOpenapiinitiative, color: "#6ba539" },
+    { nome: "JUnit 5", Icon: SiJunit5, color: "#25a162" },
+    { nome: "Flyway", Icon: SiFlyway, color: "#cc0200" },
+  ],
+  "Front-end": [
+    { nome: "JavaScript", Icon: SiJavascript, color: "#f7df1e" },
+    { nome: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
+    { nome: "React", Icon: SiReact, color: "#61dafb" },
+    { nome: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+    { nome: "Tailwind CSS", Icon: SiTailwindcss, color: "#06b6d4" },
+  ],
+  Tools: [
+    { nome: "Docker", Icon: SiDocker, color: "#2496ed" },
+    { nome: "Git", Icon: SiGit, color: "#f05032" },
+    { nome: "GitHub", Icon: SiGithub, color: "#ffffff" },
+    { nome: "Postman", Icon: SiPostman, color: "#ff6c37" },
+  ],
+};
+
+type Category = keyof typeof categories;
 
 
 export default function Tecnologies() {
+  const [selectedCategory, setSelectedCategory] = useState<Category>("Back-end");
+
   return (
-    <div className="flex flex-col ">
-      <PageLeftToRight>
-        
+    <section className="flex flex-col px-6 md:px-10">
+      <PageOpacity>
         <h1
           id="tecnologias"
-          className=" drop-shadow-[0_0_3px_#000] project-h1 text-[3.5rem] text-center mx-[2rem] mb-[4rem]"
+          className="project-h1 mb-10 text-left text-4xl text-slate-100  sm:text-[3.5rem]"
         >
-          my technologies
+          technologies
         </h1>
-      </PageLeftToRight>
+      </PageOpacity>
+      <div
+        className="mb-6 flex flex-wrap gap-2"
+        role="tablist"
+        aria-label="Technology categories"
+      >
+        {(Object.keys(categories) as Category[]).map((category) => {
+          const isSelected = selectedCategory === category;
+
+          return (
+            <button
+              key={category}
+              id={`technology-tab-${category}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              aria-controls="technology-list"
+              onClick={() => setSelectedCategory(category)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                isSelected
+                  ? "bg-cyan-300 text-slate-950"
+                  : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
       <PageOpacity>
-        <div className="flex flex-col md:flex-row justify-center items-start gap-[4rem] px-[2rem]">
-          {/* Lista de tecnologias */}
-          <div className="grid w-fit grid-cols-2 md:grid-cols-3 gap-[6rem]">
-            {tecnologias.map((tec) => (
-              <TecnologiaCard key={tec.nome} nome={tec.nome} Icon={tec.Icon} />
-            ))}
-          </div>
+        <div
+          id="technology-list"
+          role="tabpanel"
+          aria-labelledby={`technology-tab-${selectedCategory}`}
+          className="grid w-full max-w-5xl grid-cols-2 items-start gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-4"
+        >
+          {categories[selectedCategory].map((tec) => (
+            <TecnologiaCard
+              key={tec.nome}
+              nome={tec.nome}
+              Icon={tec.Icon}
+              iconColor={tec.color}
+            />
+          ))}
         </div>
       </PageOpacity>
-    </div>
+    </section>
   );
 }

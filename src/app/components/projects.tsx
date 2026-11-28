@@ -1,133 +1,89 @@
 
-import HoverGrow from "./hovergrow";
-
 import PageOpacity from "./pageopacity";
+
+const projects = [
+  {
+    name: "Academy Management API",
+    description:
+      "A REST API for managing an academy, built with layered architecture and a focus on maintainability and code quality.",
+    highlights: [
+      "Automated tests with JUnit 5 and Mockito",
+      "PostgreSQL migrations with Flyway",
+      "Docker, MapStruct and interactive OpenAPI documentation",
+    ],
+    technologies: [
+      "Java 17",
+      "Spring Boot",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "JUnit 5",
+      "Docker",
+    ],
+    repository: "https://github.com/rodrigog10/gestao-academia",
+  },
+  {
+    name: "Banking System",
+    description:
+      "A Java banking application connected to PostgreSQL, organized with MVC, DAO and a service layer for business rules.",
+    highlights: [
+      "Transfers, withdrawals, deposits and account management",
+      "Business-rule validation and JDBC persistence",
+      "Result Pattern, OOP and Clean Code",
+    ],
+    technologies: ["Java", "OOP", "JDBC", "PostgreSQL", "MVC", "DAO"],
+    repository: "https://github.com/rodrigog10/sistema-bancario",
+  },
+];
 
 export default function Projects() {
   return (
-    <div className="mt-8 flex flex-col relative">
+    <section className="relative mt-20 flex flex-col px-6 pb-16 md:px-10">
       <PageOpacity>
-        <h2
-            id="projetos"
-          className="text-[3rem] px-6 topicos flex justify-start md:justify-center mb-[1rem] ">
-            my projects
-          </h2>
+        <h2 id="projetos" className="project-h1 mb-10 text-left text-4xl text-slate-100 sm:text-[3.5rem]">
+          projects
+        </h2>
       </PageOpacity>
 
-      {/* Project 1 */}
-      <div className="projetos-container flex flex-col md:flex-row 
-      items-start gap-6 sm:gap-8 md:gap-12 mx-4 sm:mx-6 md:mx-[4rem] 
-      mt-6 sm:mt-8 md:mt-[4rem] mb-6 sm:mb-8 md:mb-[4rem]">
-        {/* Text */}
-        <PageOpacity>
-          <div className="text-left p-6">
-            <h2 className=" text-4xl sm:text-5xl bg-clip-text text-transparent bg-gradient-to-tl from-[#2a3f2c] via-[#3f5b40] to-[#1d2a1e] ">
-              DrinkAnCoffee.
-            </h2>
-
-            <p className=" text-black/60 text-xl sm:text-2xl my-4 sm:my-[2rem]">
-              simple landing page of <br />
-              a fictional coffee shop.
-            </p>
-
-            <p className=" text-black/60 text-[20px]  my-4 sm:my-[2rem]">
-              - compact and modern design; <br />
-              - responsive for mobile devices; <br />
-              - smooth animations for a better user experience.
-            </p>
-
-
-            <HoverGrow>
+      <div className="grid w-full max-w-6xl gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <PageOpacity key={project.name}>
+            <article className="flex h-full flex-col rounded-3xl bg-slate-950/45 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.18)] backdrop-blur-md transition-colors sm:p-8">
+              <h3 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+                {project.name}
+              </h3>
+              <p className="mt-3 leading-relaxed text-slate-300">
+                {project.description}
+              </p>
+              <ul className="mt-5 space-y-2 text-sm leading-relaxed text-slate-300">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-2">
+                    <span className="text-cyan-300" aria-hidden="true">›</span>
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-cyan-100"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
               <a
-                href="https://drinkancoffee.vercel.app/"
+                href={project.repository}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-bl-2xl p-2 mt-2 bg-gradient-to-r from-[#2a3f2c] to-[#577e58] 
-                text-[1.2rem] sm:text-[1.5rem] text-white
-                transition duration-200 ease-in-out 
-                hover:shadow-[4px_0_15px_#5b979d] hover:drop-shadow-[0_0_1px_#000000b0]"
+                className="mt-7 w-fit rounded-full border border-cyan-200/30 px-5 py-2 text-sm font-medium text-cyan-100 transition hover:border-cyan-100 hover:bg-cyan-100/10"
               >
-                learn more
+                View repository on GitHub
               </a>
-            </HoverGrow>
-          </div>
-        </PageOpacity>
-
-        <PageOpacity>
-          <div className="bg-black rounded-full hidden lg:block h-114 w-[3px] "></div>
-        </PageOpacity>
-
-        {/* Video */}
-        <PageOpacity>
-          <div className="hidden md:block">
-            <HoverGrow>
-              <video
-                src="/drinkancoffee.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="rounded-xl shadow-[4px_0_15px_#5b979d] w-auto h-auto"
-              />
-            </HoverGrow>
-          </div>
-        </PageOpacity>
+            </article>
+          </PageOpacity>
+        ))}
       </div>
-
-      {/* Project 2 */}
-      <div className="projetos-container flex flex-col md:flex-row items-start gap-6 sm:gap-8 md:gap-12 mx-4 sm:mx-6 md:mx-[4rem] my-6 sm:my-8 md:my-[4rem]">
-        
-        {/* Video */}
-        <PageOpacity>
-          <div className="hidden md:block">
-            <HoverGrow>
-              <video
-                src="/listadetarefas.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="rounded-xl shadow-[4px_0_15px_#5b979d] w-auto h-auto"
-              />
-            </HoverGrow>
-          </div>
-        </PageOpacity>
-
-        {/* Divider */}
-        <PageOpacity>
-          <div className="bg-black rounded-full hidden lg:block h-114 w-[3px] "></div>
-        </PageOpacity>
-
-        {/* Text */}
-        <PageOpacity>
-          <div className="flex flex-col p-6
-           justify-start text-left md:justify-end md:text-end">
-            <h2 className=" text-4xl sm:text-5xl text-black">
-              Task List
-            </h2>
-
-            <p className=" text-black/60 text-xl sm:text-2xl my-4 sm:my-[2rem]">
-              a functional task list with features to add, <br />
-              remove, and mark tasks as completed.
-            </p>
-
-            <HoverGrow>
-              <div className="flex justify-start md:justify-end">
-                <a
-                  href="https://simples-lista-de-tarefas.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-br-2xl p-2 bg-gradient-to-r from-[#000000] to-[#383838] text-[1.2rem] sm:text-[1.5rem] text-white
-                  transition duration-200 ease-in-out 
-                  hover:shadow-[4px_0_15px_#5b979d] hover:drop-shadow-[0_0_1px_#000000b0]"
-                >
-                  learn more
-                </a>
-              </div>
-            </HoverGrow>
-          </div>
-        </PageOpacity>
-      </div>
-    </div>
+    </section>
   );
 }
