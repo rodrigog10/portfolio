@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 export default function HoverGrow({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <motion.div
-      whileHover={{ scale: 1.05 }}
-      transition={{ type: 'spring', stiffness: 150 }}
+      whileHover={{ scale: 1.15 }}
+      transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }}
       className={className}
     >
       {children}

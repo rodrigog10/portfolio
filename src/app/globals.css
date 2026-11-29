@@ -81,6 +81,12 @@
 html {
   scroll-behavior: smooth;
 }
+
+html,
+body {
+  overflow-x: clip;
+}
+
 @keyframes gradientMove {
   0% {
     background-position: 0 50%;
@@ -92,6 +98,23 @@ html {
     background-position: 0 50%;
   }
 }
+
+@keyframes technologyMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.technology-marquee-track {
+  animation: technologyMarquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track {
+    animation-duration: 72s;
+  }
+}
+
 @layer utilities {
   .animate-gradient {
     animation: gradientMove 8s ease infinite;

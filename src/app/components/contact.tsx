@@ -16,7 +16,7 @@ export default function Contact({ scrolled }: { scrolled: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          className="flex items-center text-slate-100 transition-colors hover:text-cyan-200"
+          className="flex items-center text-slate-300 transition-colors hover:text-white"
         >
           <FaGithub className="text-xl sm:text-[22px]" />
         </a>
@@ -28,7 +28,7 @@ export default function Contact({ scrolled }: { scrolled: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          className="flex items-center text-slate-100 transition-colors hover:text-cyan-200"
+          className="flex items-center text-slate-300 transition-colors hover:text-blue-600"
         >
           <FaLinkedin className="text-xl sm:text-[22px]" />
         </a>
@@ -40,7 +40,7 @@ export default function Contact({ scrolled }: { scrolled: boolean }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
-          className="flex items-center text-slate-100 transition-colors hover:text-cyan-200"
+          className="flex items-center text-slate-300 transition-colors hover:text-pink-500"
         >
           <FaInstagram className="text-xl sm:text-[22px]" />
         </a>
@@ -50,7 +50,7 @@ export default function Contact({ scrolled }: { scrolled: boolean }) {
         <a
           href="mailto:rodrigobisppo123@gmail.com"
           aria-label="Email"
-          className="flex items-center text-slate-100 transition-colors hover:text-cyan-200"
+          className="flex items-center text-slate-300 transition-colors hover:text-white"
         >
           <MdEmail className="text-xl sm:text-[22px]" />
         </a>

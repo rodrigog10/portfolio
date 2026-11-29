@@ -31,7 +31,7 @@ export default function Navbar() {
               <HoverGrow>
                 <a
                   href="#tecnologias"
-                  className="px-2 py-1 transition-colors duration-200 hover:text-[#a4e2ff] md:mx-1"
+                  className="px-2 py-1 transition-colors duration-200 text-slate-300 hover:text-[#a4e2ff] md:mx-1"
                 >
                   technologies
                 </a>
@@ -40,7 +40,7 @@ export default function Navbar() {
               <HoverGrow>
                 <a
                   href="#projetos"
-                  className="px-2 py-1 transition-colors duration-200 hover:text-[#98deff] md:mx-1"
+                  className="px-2 py-1 transition-colors duration-200 text-slate-300 hover:text-[#98deff] md:mx-1"
                 >
                   projects
                 </a>

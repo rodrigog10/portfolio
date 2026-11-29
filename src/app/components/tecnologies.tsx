@@ -4,8 +4,10 @@ import { useState } from "react";
 
 import PageOpacity from "./pageopacity";
 import TecnologiaCard from "./tecnologiecard";
+import HoverGrow from "./hovergrow";
 import { DiJava } from "react-icons/di";
 import {
+  SiApachemaven,
   SiDocker,
   SiFlyway,
   SiGit,
@@ -15,6 +17,7 @@ import {
   SiMysql,
   SiNextdotjs,
   SiOpenapiinitiative,
+  SiScalar,
   SiPostman,
   SiPostgresql,
   SiReact,
@@ -24,23 +27,25 @@ import {
 } from "react-icons/si";
 
 const categories = {
-  "Back-end": [
+  "back-end": [
     { nome: "Java", Icon: DiJava, color: "#f89820" },
     { nome: "Spring Boot", Icon: SiSpring, color: "#6db33f" },
     { nome: "PostgreSQL", Icon: SiPostgresql, color: "#4169e1" },
     { nome: "MySQL", Icon: SiMysql, color: "#4479a1" },
     { nome: "OpenAPI", Icon: SiOpenapiinitiative, color: "#6ba539" },
+    { nome: "Scalar", Icon: SiScalar, color: "#8b5cf6" },
     { nome: "JUnit 5", Icon: SiJunit5, color: "#25a162" },
     { nome: "Flyway", Icon: SiFlyway, color: "#cc0200" },
+    { nome: "Maven", Icon: SiApachemaven, color: "#c71a36" },
   ],
-  "Front-end": [
+  "front-end": [
     { nome: "JavaScript", Icon: SiJavascript, color: "#f7df1e" },
     { nome: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
     { nome: "React", Icon: SiReact, color: "#61dafb" },
     { nome: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
     { nome: "Tailwind CSS", Icon: SiTailwindcss, color: "#06b6d4" },
   ],
-  Tools: [
+  tools: [
     { nome: "Docker", Icon: SiDocker, color: "#2496ed" },
     { nome: "Git", Icon: SiGit, color: "#f05032" },
     { nome: "GitHub", Icon: SiGithub, color: "#ffffff" },
@@ -48,33 +53,38 @@ const categories = {
   ],
 };
 
-type Category = keyof typeof categories;
+type Category = "all" | keyof typeof categories;
+const allTechnologies = Object.values(categories).flat();
 
 
 export default function Tecnologies() {
-  const [selectedCategory, setSelectedCategory] = useState<Category>("Back-end");
+  const [selectedCategory, setSelectedCategory] = useState<Category>("all");
+  const isAllSelected = selectedCategory === "all";
+  const technologies = isAllSelected
+    ? allTechnologies
+    : categories[selectedCategory];
 
   return (
     <section className="flex flex-col px-6 md:px-10">
       <PageOpacity>
         <h1
           id="tecnologias"
-          className="project-h1 mb-10 text-left text-4xl text-slate-100  sm:text-[3.5rem]"
+          className="project-h1 mb-10 text-left text-4xl text-slate-300  sm:text-[3.5rem]"
         >
           technologies
         </h1>
       </PageOpacity>
       <div
-        className="mb-6 flex flex-wrap gap-2"
+        className="mb-6 flex flex-wrap gap-4"
         role="tablist"
         aria-label="Technology categories"
       >
-        {(Object.keys(categories) as Category[]).map((category) => {
+        {(["all", ...Object.keys(categories)] as Category[]).map((category) => {
           const isSelected = selectedCategory === category;
 
           return (
+            <HoverGrow key={category} className="inline-flex">
             <button
-              key={category}
               id={`technology-tab-${category}`}
               type="button"
               role="tab"
@@ -89,25 +99,56 @@ export default function Tecnologies() {
             >
               {category}
             </button>
+            </HoverGrow>
           );
         })}
       </div>
       <PageOpacity>
-        <div
-          id="technology-list"
-          role="tabpanel"
-          aria-labelledby={`technology-tab-${selectedCategory}`}
-          className="grid w-full max-w-5xl grid-cols-2 items-start gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-4"
-        >
-          {categories[selectedCategory].map((tec) => (
-            <TecnologiaCard
-              key={tec.nome}
-              nome={tec.nome}
-              Icon={tec.Icon}
-              iconColor={tec.color}
-            />
-          ))}
-        </div>
+        {isAllSelected ? (
+          <div
+            id="technology-list"
+            role="tabpanel"
+            aria-roledescription="carousel"
+            aria-labelledby={`technology-tab-${selectedCategory}`}
+            className="technology-marquee-viewport relative left-1/2 w-screen -translate-x-1/2 overflow-hidden"
+          >
+            <div className="technology-marquee-track flex w-max">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy === 1}
+                  className="technology-marquee-group flex shrink-0 items-center gap-4 py-4 pr-4 sm:gap-8 sm:py-6 sm:pr-8"
+                >
+                  {technologies.map((tec) => (
+                    <div key={`${copy}-${tec.nome}`} className="w-32 sm:w-40 md:w-44">
+                      <TecnologiaCard
+                        nome={tec.nome}
+                        Icon={tec.Icon}
+                        iconColor={tec.color}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div
+            id="technology-list"
+            role="tabpanel"
+            aria-labelledby={`technology-tab-${selectedCategory}`}
+            className="grid w-full grid-cols-2 items-start gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-4"
+          >
+            {technologies.map((tec) => (
+                <TecnologiaCard
+                  key={tec.nome}
+                  nome={tec.nome}
+                  Icon={tec.Icon}
+                  iconColor={tec.color}
+                />
+            ))}
+          </div>
+        )}
       </PageOpacity>
     </section>
   );
